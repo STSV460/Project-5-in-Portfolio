@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics — NexusPanel</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<div class="app-wrapper">
+
+  <!-- ── Sidebar ─────────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><svg data-lucide="hexagon"></svg></div>
+      <span class="sidebar-brand-text">NexusPanel</span>
+      <button class="sidebar-collapse-btn" id="sidebar-collapse">
+        <svg data-lucide="chevron-left" id="collapse-icon"></svg>
+      </button>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="index.html" class="nav-link" data-page="index.html" data-tip="Dashboard">
+        <svg data-lucide="layout-dashboard"></svg><span class="nav-label">Dashboard</span>
+      </a>
+      <a href="analytics.html" class="nav-link" data-page="analytics.html" data-tip="Analytics">
+        <svg data-lucide="bar-chart-2"></svg><span class="nav-label">Analytics</span>
+      </a>
+      <div class="nav-section-label">Management</div>
+      <a href="users.html" class="nav-link" data-page="users.html" data-tip="Users">
+        <svg data-lucide="users"></svg><span class="nav-label">Users</span>
+      </a>
+      <a href="orders.html" class="nav-link" data-page="orders.html" data-tip="Orders">
+        <svg data-lucide="shopping-bag"></svg><span class="nav-label">Orders</span>
+        <span class="badge-count">7</span>
+      </a>
+      <div class="nav-section-label">System</div>
+      <a href="#" class="nav-link" data-tip="Settings">
+        <svg data-lucide="settings"></svg><span class="nav-label">Settings</span>
+      </a>
+      <a href="#" class="nav-link" data-tip="Help">
+        <svg data-lucide="life-buoy"></svg><span class="nav-label">Help &amp; Support</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-footer-avatar">JD</div>
+      <div class="sidebar-footer-info">
+        <div class="sidebar-footer-name">John Doe</div>
+        <div class="sidebar-footer-role">Super Admin</div>
+      </div>
+      <a href="#" class="sidebar-footer-logout"><svg data-lucide="log-out"></svg></a>
+    </div>
+  </aside>
+
+  <!-- ── Main Content ────────────────────────────────────────── -->
+  <div class="main-content">
+
+    <header class="topbar">
+      <button class="topbar-hamburger" id="topbar-hamburger"><svg data-lucide="menu"></svg></button>
+      <div class="topbar-breadcrumb">
+        <svg data-lucide="bar-chart-2" style="width:16px;height:16px;color:var(--accent-purple)"></svg>
+        <span>›</span>
+        <span class="page-title">Analytics</span>
+      </div>
+      <div class="topbar-search">
+        <svg data-lucide="search"></svg>
+        <input type="text" id="topbar-search-input" placeholder="Search…">
+      </div>
+      <div class="topbar-actions">
+        <div style="position:relative">
+          <button class="topbar-btn" id="notif-btn">
+            <svg data-lucide="bell"></svg>
+            <span class="notif-dot notif-dot-pulse">3</span>
+          </button>
+          <div class="dropdown" id="notif-dropdown">
+            <div class="dropdown-header">Notifications</div>
+            <div class="notif-item">
+              <div class="notif-icon purple"><svg data-lucide="user-plus"></svg></div>
+              <div class="notif-content"><div class="notif-title">New user registered</div><div class="notif-time">2 minutes ago</div></div>
+            </div>
+            <div class="notif-item">
+              <div class="notif-icon cyan"><svg data-lucide="trending-up"></svg></div>
+              <div class="notif-content"><div class="notif-title">Revenue milestone hit: $128K</div><div class="notif-time">2 hours ago</div></div>
+            </div>
+            <div class="notif-item">
+              <div class="notif-icon green"><svg data-lucide="shield-check"></svg></div>
+              <div class="notif-content"><div class="notif-title">Security audit passed</div><div class="notif-time">5 hours ago</div></div>
+            </div>
+            <a href="#" class="dropdown-footer">View all notifications →</a>
+          </div>
+        </div>
+        <div style="position:relative">
+          <div class="topbar-user" id="user-menu-btn">
+            <div class="topbar-user-avatar">JD</div>
+            <div class="topbar-user-info">
+              <div class="topbar-user-name">John Doe</div>
+              <div class="topbar-user-role">Super Admin</div>
+            </div>
+            <svg data-lucide="chevron-down"></svg>
+          </div>
+          <div class="dropdown user-dropdown" id="user-dropdown">
+            <div class="dropdown-header">My Account</div>
+            <div class="user-dropdown-item"><svg data-lucide="user"></svg> Profile</div>
+            <div class="user-dropdown-item"><svg data-lucide="settings"></svg> Settings</div>
+            <div class="user-dropdown-item"><svg data-lucide="credit-card"></svg> Billing</div>
+            <div class="user-dropdown-divider"></div>
+            <div class="user-dropdown-item danger"><svg data-lucide="log-out"></svg> Logout</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-content">
+
+      <div class="page-header">
+        <div>
+          <h1>Analytics</h1>
+          <div class="subtitle">Detailed performance metrics and business intelligence.</div>
+        </div>
+        <div class="page-header-actions">
+          <div class="date-range-selector">
+            <button class="date-range-btn">7D</button>
+            <button class="date-range-btn">30D</button>
+            <button class="date-range-btn active">90D</button>
+            <button class="date-range-btn">1Y</button>
+          </div>
+          <button class="btn btn-primary btn-sm"><svg data-lucide="download"></svg> Export</button>
+        </div>
+      </div>
+
+      <!-- KPI Mini Cards -->
+      <div class="stat-mini-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:24px">
+        <div class="stat-mini animate-fade-in delay-1">
+          <div class="stat-mini-icon purple"><svg data-lucide="dollar-sign"></svg></div>
+          <div>
+            <div class="stat-mini-value">$10.7K</div>
+            <div class="stat-mini-label">MRR</div>
+          </div>
+        </div>
+        <div class="stat-mini animate-fade-in delay-2">
+          <div class="stat-mini-icon cyan"><svg data-lucide="trending-up"></svg></div>
+          <div>
+            <div class="stat-mini-value">$128K</div>
+            <div class="stat-mini-label">ARR</div>
+          </div>
+        </div>
+        <div class="stat-mini animate-fade-in delay-3">
+          <div class="stat-mini-icon green"><svg data-lucide="clock"></svg></div>
+          <div>
+            <div class="stat-mini-value">4m 38s</div>
+            <div class="stat-mini-label">Avg. Session</div>
+          </div>
+        </div>
+        <div class="stat-mini animate-fade-in delay-4">
+          <div class="stat-mini-icon orange"><svg data-lucide="percent"></svg></div>
+          <div>
+            <div class="stat-mini-value">3.85%</div>
+            <div class="stat-mini-label">Conversion Rate</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts 2×2 grid -->
+      <div class="section-grid grid-2222" style="margin-bottom:20px">
+
+        <div class="card animate-fade-in delay-1">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Monthly Revenue</div>
+              <div class="card-subtitle">Revenue vs Target — 2025</div>
+            </div>
+            <button class="card-menu"><svg data-lucide="more-horizontal"></svg></button>
+          </div>
+          <div class="chart-container" style="height:220px">
+            <canvas id="monthlyRevenueChart"></canvas>
+          </div>
+          <div class="chart-legend" id="revenue-legend" style="margin-top:12px"></div>
+        </div>
+
+        <div class="card animate-fade-in delay-2">
+          <div class="card-header">
+            <div>
+              <div class="card-title">User Growth</div>
+              <div class="card-subtitle">Cumulative users — 2025</div>
+            </div>
+            <button class="card-menu"><svg data-lucide="more-horizontal"></svg></button>
+          </div>
+          <div class="chart-container" style="height:220px">
+            <canvas id="userGrowthChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card animate-fade-in delay-3">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Conversion Funnel</div>
+              <div class="card-subtitle">Visits → Paid conversion</div>
+            </div>
+            <button class="card-menu"><svg data-lucide="more-horizontal"></svg></button>
+          </div>
+          <div class="chart-container" style="height:220px">
+            <canvas id="funnelChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card animate-fade-in delay-4">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Device Breakdown</div>
+              <div class="card-subtitle">Sessions by device type</div>
+            </div>
+            <button class="card-menu"><svg data-lucide="more-horizontal"></svg></button>
+          </div>
+          <div class="chart-container" style="height:180px">
+            <canvas id="devicesChart"></canvas>
+          </div>
+          <div class="chart-legend" id="devices-legend" style="margin-top:12px"></div>
+        </div>
+
+      </div>
+
+      <!-- Geographic Table -->
+      <div class="card animate-fade-in delay-5">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Top Countries</div>
+            <div class="card-subtitle">Users and revenue by region</div>
+          </div>
+          <button class="btn btn-secondary btn-sm"><svg data-lucide="map"></svg> View map</button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr 2fr;gap:12px;padding:0 0 10px;border-bottom:1px solid var(--border-subtle);margin-bottom:4px">
+          <div style="font-size:0.73rem;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-muted)">Country</div>
+          <div style="font-size:0.73rem;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-muted);text-align:right">Users</div>
+          <div style="font-size:0.73rem;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-muted);text-align:right">Revenue</div>
+          <div style="font-size:0.73rem;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-muted);text-align:right">Share</div>
+        </div>
+
+        <div id="geo-table"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/analytics.js"></script>
+</body>
+</html>

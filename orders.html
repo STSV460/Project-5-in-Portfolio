@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders — NexusPanel</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<div class="app-wrapper">
+
+  <!-- ── Sidebar ─────────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><svg data-lucide="hexagon"></svg></div>
+      <span class="sidebar-brand-text">NexusPanel</span>
+      <button class="sidebar-collapse-btn" id="sidebar-collapse">
+        <svg data-lucide="chevron-left" id="collapse-icon"></svg>
+      </button>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="index.html" class="nav-link" data-page="index.html" data-tip="Dashboard">
+        <svg data-lucide="layout-dashboard"></svg><span class="nav-label">Dashboard</span>
+      </a>
+      <a href="analytics.html" class="nav-link" data-page="analytics.html" data-tip="Analytics">
+        <svg data-lucide="bar-chart-2"></svg><span class="nav-label">Analytics</span>
+      </a>
+      <div class="nav-section-label">Management</div>
+      <a href="users.html" class="nav-link" data-page="users.html" data-tip="Users">
+        <svg data-lucide="users"></svg><span class="nav-label">Users</span>
+      </a>
+      <a href="orders.html" class="nav-link" data-page="orders.html" data-tip="Orders">
+        <svg data-lucide="shopping-bag"></svg><span class="nav-label">Orders</span>
+        <span class="badge-count">7</span>
+      </a>
+      <div class="nav-section-label">System</div>
+      <a href="#" class="nav-link" data-tip="Settings">
+        <svg data-lucide="settings"></svg><span class="nav-label">Settings</span>
+      </a>
+      <a href="#" class="nav-link" data-tip="Help">
+        <svg data-lucide="life-buoy"></svg><span class="nav-label">Help &amp; Support</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-footer-avatar">JD</div>
+      <div class="sidebar-footer-info">
+        <div class="sidebar-footer-name">John Doe</div>
+        <div class="sidebar-footer-role">Super Admin</div>
+      </div>
+      <a href="#" class="sidebar-footer-logout"><svg data-lucide="log-out"></svg></a>
+    </div>
+  </aside>
+
+  <!-- ── Main Content ────────────────────────────────────────── -->
+  <div class="main-content">
+
+    <header class="topbar">
+      <button class="topbar-hamburger" id="topbar-hamburger"><svg data-lucide="menu"></svg></button>
+      <div class="topbar-breadcrumb">
+        <svg data-lucide="shopping-bag" style="width:16px;height:16px;color:var(--accent-purple)"></svg>
+        <span>›</span>
+        <span class="page-title">Orders</span>
+      </div>
+      <div class="topbar-search">
+        <svg data-lucide="search"></svg>
+        <input type="text" id="topbar-search-input" placeholder="Search orders…">
+      </div>
+      <div class="topbar-actions">
+        <div style="position:relative">
+          <button class="topbar-btn" id="notif-btn">
+            <svg data-lucide="bell"></svg>
+            <span class="notif-dot notif-dot-pulse">3</span>
+          </button>
+          <div class="dropdown" id="notif-dropdown">
+            <div class="dropdown-header">Notifications</div>
+            <div class="notif-item">
+              <div class="notif-icon purple"><svg data-lucide="user-plus"></svg></div>
+              <div class="notif-content"><div class="notif-title">New user registered</div><div class="notif-time">2 minutes ago</div></div>
+            </div>
+            <div class="notif-item">
+              <div class="notif-icon cyan"><svg data-lucide="trending-up"></svg></div>
+              <div class="notif-content"><div class="notif-title">Revenue milestone hit: $128K</div><div class="notif-time">2 hours ago</div></div>
+            </div>
+            <div class="notif-item">
+              <div class="notif-icon green"><svg data-lucide="shield-check"></svg></div>
+              <div class="notif-content"><div class="notif-title">Security audit passed</div><div class="notif-time">5 hours ago</div></div>
+            </div>
+            <a href="#" class="dropdown-footer">View all notifications →</a>
+          </div>
+        </div>
+        <div style="position:relative">
+          <div class="topbar-user" id="user-menu-btn">
+            <div class="topbar-user-avatar">JD</div>
+            <div class="topbar-user-info">
+              <div class="topbar-user-name">John Doe</div>
+              <div class="topbar-user-role">Super Admin</div>
+            </div>
+            <svg data-lucide="chevron-down"></svg>
+          </div>
+          <div class="dropdown user-dropdown" id="user-dropdown">
+            <div class="dropdown-header">My Account</div>
+            <div class="user-dropdown-item"><svg data-lucide="user"></svg> Profile</div>
+            <div class="user-dropdown-item"><svg data-lucide="settings"></svg> Settings</div>
+            <div class="user-dropdown-item"><svg data-lucide="credit-card"></svg> Billing</div>
+            <div class="user-dropdown-divider"></div>
+            <div class="user-dropdown-item danger"><svg data-lucide="log-out"></svg> Logout</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-content">
+
+      <div class="page-header">
+        <div>
+          <h1>Orders</h1>
+          <div class="subtitle">Track subscriptions, payments and billing across all plans.</div>
+        </div>
+        <div class="page-header-actions">
+          <button class="btn btn-secondary btn-sm"><svg data-lucide="sliders-horizontal"></svg> Filter</button>
+          <button class="btn btn-primary btn-sm"><svg data-lucide="download"></svg> Export CSV</button>
+        </div>
+      </div>
+
+      <!-- Stats Mini -->
+      <div class="stat-mini-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:24px">
+        <div class="stat-mini animate-fade-in delay-1">
+          <div class="stat-mini-icon purple"><svg data-lucide="shopping-bag"></svg></div>
+          <div>
+            <div class="stat-mini-value" id="stat-orders">—</div>
+            <div class="stat-mini-label">Total Orders</div>
+          </div>
+        </div>
+        <div class="stat-mini animate-fade-in delay-2">
+          <div class="stat-mini-icon green"><svg data-lucide="dollar-sign"></svg></div>
+          <div>
+            <div class="stat-mini-value" id="stat-revenue">—</div>
+            <div class="stat-mini-label">Total Revenue</div>
+          </div>
+        </div>
+        <div class="stat-mini animate-fade-in delay-3">
+          <div class="stat-mini-icon cyan"><svg data-lucide="receipt"></svg></div>
+          <div>
+            <div class="stat-mini-value" id="stat-avg">—</div>
+            <div class="stat-mini-label">Avg. Order Value</div>
+          </div>
+        </div>
+        <div class="stat-mini animate-fade-in delay-4">
+          <div class="stat-mini-icon orange"><svg data-lucide="clock"></svg></div>
+          <div>
+            <div class="stat-mini-value" id="stat-pending">—</div>
+            <div class="stat-mini-label">Pending</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-wrapper animate-fade-in delay-5">
+        <div class="table-toolbar">
+          <div class="table-search">
+            <svg data-lucide="search"></svg>
+            <input type="text" id="table-search" placeholder="Search by order ID, customer or product…">
+          </div>
+          <select class="table-filter" id="status-filter">
+            <option value="">All Statuses</option>
+            <option value="Paid">Paid</option>
+            <option value="Pending">Pending</option>
+            <option value="Failed">Failed</option>
+            <option value="Refunded">Refunded</option>
+          </select>
+          <div class="table-toolbar-right">
+            <span class="table-count"></span>
+          </div>
+        </div>
+
+        <div class="table-overflow">
+          <table class="data-table" id="orders-table">
+            <thead>
+              <tr>
+                <th class="sortable" data-col="id">
+                  Order ID <span class="sort-icon"><svg data-lucide="chevrons-up-down" style="width:13px;height:13px"></svg></span>
+                </th>
+                <th class="sortable" data-col="product">
+                  Product <span class="sort-icon"><svg data-lucide="chevrons-up-down" style="width:13px;height:13px"></svg></span>
+                </th>
+                <th class="sortable" data-col="customer">
+                  Customer <span class="sort-icon"><svg data-lucide="chevrons-up-down" style="width:13px;height:13px"></svg></span>
+                </th>
+                <th class="sortable" data-col="amount">
+                  Amount <span class="sort-icon"><svg data-lucide="chevrons-up-down" style="width:13px;height:13px"></svg></span>
+                </th>
+                <th class="sortable" data-col="status">
+                  Status <span class="sort-icon"><svg data-lucide="chevrons-up-down" style="width:13px;height:13px"></svg></span>
+                </th>
+                <th class="sortable" data-col="date">
+                  Date <span class="sort-icon"><svg data-lucide="chevrons-up-down" style="width:13px;height:13px"></svg></span>
+                </th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="pagination">
+          <span class="pagination-info"></span>
+          <div class="pagination-controls"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/orders.js"></script>
+</body>
+</html>

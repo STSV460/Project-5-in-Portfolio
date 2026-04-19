@@ -1,0 +1,145 @@
+/* ─── Keyframes ──────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes shimmer {
+  0%   { background-position: -600px 0; }
+  100% { background-position: 600px 0; }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.15); opacity: 0.8; }
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 8px rgba(108,99,255,0.3); }
+  50%       { box-shadow: 0 0 24px rgba(108,99,255,0.6); }
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes countUp {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes barGrow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes dotPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,71,87,0.4); }
+  50%       { box-shadow: 0 0 0 6px rgba(255,71,87,0); }
+}
+
+/* ─── Animation Utilities ────────────────────────────────────── */
+.animate-fade-in { animation: fadeIn 0.45s cubic-bezier(0.4,0,0.2,1) both; }
+.animate-fade-in-left { animation: fadeInLeft 0.4s cubic-bezier(0.4,0,0.2,1) both; }
+.animate-scale-in { animation: fadeInScale 0.35s cubic-bezier(0.4,0,0.2,1) both; }
+.animate-slide-down { animation: slideDown 0.3s cubic-bezier(0.4,0,0.2,1) both; }
+.animate-glow { animation: glow 2.5s ease-in-out infinite; }
+
+/* Stagger delays */
+.delay-1 { animation-delay: 0.05s; }
+.delay-2 { animation-delay: 0.10s; }
+.delay-3 { animation-delay: 0.15s; }
+.delay-4 { animation-delay: 0.20s; }
+.delay-5 { animation-delay: 0.25s; }
+.delay-6 { animation-delay: 0.30s; }
+.delay-7 { animation-delay: 0.35s; }
+.delay-8 { animation-delay: 0.40s; }
+
+/* ─── Skeleton Loader ────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.04) 0%,
+    rgba(255,255,255,0.09) 50%,
+    rgba(255,255,255,0.04) 100%
+  );
+  background-size: 600px 100%;
+  animation: shimmer 1.5s infinite linear;
+  border-radius: 6px;
+}
+.skeleton-text { height: 14px; margin-bottom: 8px; }
+.skeleton-text.sm { height: 10px; width: 60%; }
+.skeleton-text.lg { height: 28px; width: 40%; }
+.skeleton-circle { border-radius: 50%; }
+.skeleton-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+
+/* ─── Notification Pulse ─────────────────────────────────────── */
+.notif-dot-pulse { animation: dotPulse 2s infinite; }
+
+/* ─── Table row stagger ──────────────────────────────────────── */
+.data-table tbody tr { opacity: 0; animation: fadeIn 0.3s forwards; }
+.data-table tbody tr:nth-child(1) { animation-delay: 0.02s; }
+.data-table tbody tr:nth-child(2) { animation-delay: 0.04s; }
+.data-table tbody tr:nth-child(3) { animation-delay: 0.06s; }
+.data-table tbody tr:nth-child(4) { animation-delay: 0.08s; }
+.data-table tbody tr:nth-child(5) { animation-delay: 0.10s; }
+.data-table tbody tr:nth-child(6) { animation-delay: 0.12s; }
+.data-table tbody tr:nth-child(7) { animation-delay: 0.14s; }
+.data-table tbody tr:nth-child(8) { animation-delay: 0.16s; }
+.data-table tbody tr:nth-child(9) { animation-delay: 0.18s; }
+.data-table tbody tr:nth-child(10) { animation-delay: 0.20s; }
+
+/* ─── KPI Card entrance ──────────────────────────────────────── */
+.kpi-card { opacity: 0; animation: fadeIn 0.5s cubic-bezier(0.4,0,0.2,1) forwards; }
+.kpi-card:nth-child(1) { animation-delay: 0.05s; }
+.kpi-card:nth-child(2) { animation-delay: 0.12s; }
+.kpi-card:nth-child(3) { animation-delay: 0.19s; }
+.kpi-card:nth-child(4) { animation-delay: 0.26s; }
+
+/* ─── Progress bar animation ─────────────────────────────────── */
+.progress-fill {
+  transform-origin: left;
+  animation: barGrow 0.8s cubic-bezier(0.4,0,0.2,1) both;
+}
+
+/* ─── Sidebar link icon bounce ───────────────────────────────── */
+.nav-link:hover svg { transform: scale(1.1); }
+.nav-link.active svg { filter: drop-shadow(0 0 4px rgba(108,99,255,0.6)); }
+
+/* ─── Page loader (spinner) ──────────────────────────────────── */
+.page-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+}
+.spinner {
+  width: 36px; height: 36px;
+  border: 3px solid rgba(108,99,255,0.15);
+  border-top-color: var(--accent-purple);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+/* ─── Hover lift ─────────────────────────────────────────────── */
+.hover-lift { transition: transform 0.25s cubic-bezier(0.4,0,0.2,1); }
+.hover-lift:hover { transform: translateY(-3px); }
+
+/* ─── Glow border on focus ───────────────────────────────────── */
+.glow-focus:focus-within {
+  box-shadow: 0 0 0 3px rgba(108,99,255,0.15);
+}
+
+/* ─── Badge pulse (active status) ───────────────────────────── */
+.badge-active .badge-dot { animation: pulse 2.5s ease-in-out infinite; }

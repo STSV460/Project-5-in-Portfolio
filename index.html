@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — NexusPanel</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<div class="app-wrapper">
+
+  <!-- ── Sidebar ─────────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon"><svg data-lucide="hexagon"></svg></div>
+      <span class="sidebar-brand-text">NexusPanel</span>
+      <button class="sidebar-collapse-btn" id="sidebar-collapse" title="Collapse sidebar">
+        <svg data-lucide="chevron-left" id="collapse-icon"></svg>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+
+      <a href="index.html" class="nav-link" data-page="index.html" data-tip="Dashboard">
+        <svg data-lucide="layout-dashboard"></svg>
+        <span class="nav-label">Dashboard</span>
+      </a>
+      <a href="analytics.html" class="nav-link" data-page="analytics.html" data-tip="Analytics">
+        <svg data-lucide="bar-chart-2"></svg>
+        <span class="nav-label">Analytics</span>
+      </a>
+
+      <div class="nav-section-label">Management</div>
+
+      <a href="users.html" class="nav-link" data-page="users.html" data-tip="Users">
+        <svg data-lucide="users"></svg>
+        <span class="nav-label">Users</span>
+      </a>
+      <a href="orders.html" class="nav-link" data-page="orders.html" data-tip="Orders">
+        <svg data-lucide="shopping-bag"></svg>
+        <span class="nav-label">Orders</span>
+        <span class="badge-count">7</span>
+      </a>
+
+      <div class="nav-section-label">System</div>
+
+      <a href="#" class="nav-link" data-tip="Settings">
+        <svg data-lucide="settings"></svg>
+        <span class="nav-label">Settings</span>
+      </a>
+      <a href="#" class="nav-link" data-tip="Help">
+        <svg data-lucide="life-buoy"></svg>
+        <span class="nav-label">Help &amp; Support</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-footer-avatar">JD</div>
+      <div class="sidebar-footer-info">
+        <div class="sidebar-footer-name">John Doe</div>
+        <div class="sidebar-footer-role">Super Admin</div>
+      </div>
+      <a href="#" class="sidebar-footer-logout" title="Logout">
+        <svg data-lucide="log-out"></svg>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ── Main Content ────────────────────────────────────────── -->
+  <div class="main-content">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <button class="topbar-hamburger" id="topbar-hamburger">
+        <svg data-lucide="menu"></svg>
+      </button>
+      <div class="topbar-breadcrumb">
+        <svg data-lucide="layout-dashboard" style="width:16px;height:16px;color:var(--accent-purple)"></svg>
+        <span>›</span>
+        <span class="page-title">Dashboard</span>
+      </div>
+
+      <div class="topbar-search">
+        <svg data-lucide="search"></svg>
+        <input type="text" id="topbar-search-input" placeholder="Search anything…">
+      </div>
+
+      <div class="topbar-actions">
+        <div style="position:relative">
+          <button class="topbar-btn" id="notif-btn" title="Notifications">
+            <svg data-lucide="bell"></svg>
+            <span class="notif-dot notif-dot-pulse">3</span>
+          </button>
+          <div class="dropdown" id="notif-dropdown">
+            <div class="dropdown-header">Notifications</div>
+            <div class="notif-item">
+              <div class="notif-icon purple"><svg data-lucide="user-plus"></svg></div>
+              <div class="notif-content">
+                <div class="notif-title">New user registered</div>
+                <div class="notif-time">2 minutes ago</div>
+              </div>
+            </div>
+            <div class="notif-item">
+              <div class="notif-icon cyan"><svg data-lucide="trending-up"></svg></div>
+              <div class="notif-content">
+                <div class="notif-title">Revenue milestone hit: $128K</div>
+                <div class="notif-time">2 hours ago</div>
+              </div>
+            </div>
+            <div class="notif-item">
+              <div class="notif-icon green"><svg data-lucide="shield-check"></svg></div>
+              <div class="notif-content">
+                <div class="notif-title">Security audit passed</div>
+                <div class="notif-time">5 hours ago</div>
+              </div>
+            </div>
+            <a href="#" class="dropdown-footer">View all notifications →</a>
+          </div>
+        </div>
+
+        <div style="position:relative">
+          <div class="topbar-user" id="user-menu-btn">
+            <div class="topbar-user-avatar">JD</div>
+            <div class="topbar-user-info">
+              <div class="topbar-user-name">John Doe</div>
+              <div class="topbar-user-role">Super Admin</div>
+            </div>
+            <svg data-lucide="chevron-down"></svg>
+          </div>
+          <div class="dropdown user-dropdown" id="user-dropdown">
+            <div class="dropdown-header">My Account</div>
+            <div class="user-dropdown-item"><svg data-lucide="user"></svg> Profile</div>
+            <div class="user-dropdown-item"><svg data-lucide="settings"></svg> Settings</div>
+            <div class="user-dropdown-item"><svg data-lucide="credit-card"></svg> Billing</div>
+            <div class="user-dropdown-divider"></div>
+            <div class="user-dropdown-item danger"><svg data-lucide="log-out"></svg> Logout</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <div class="page-content">
+
+      <div class="page-header">
+        <div>
+          <h1>Dashboard Overview</h1>
+          <div class="subtitle">Welcome back, John. Here's what's happening today.</div>
+        </div>
+        <div class="page-header-actions">
+          <button class="btn btn-secondary btn-sm">
+            <svg data-lucide="calendar"></svg> Apr 2025
+          </button>
+          <button class="btn btn-primary btn-sm">
+            <svg data-lucide="download"></svg> Export
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-card-top">
+            <div class="kpi-icon purple"><svg data-lucide="dollar-sign"></svg></div>
+            <div class="kpi-badge up">
+              <svg data-lucide="trending-up"></svg> +12.5%
+            </div>
+          </div>
+          <div class="kpi-value" data-count="128450" data-prefix="$">$0</div>
+          <div class="kpi-label">Total Revenue</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-card-top">
+            <div class="kpi-icon cyan"><svg data-lucide="users"></svg></div>
+            <div class="kpi-badge up">
+              <svg data-lucide="trending-up"></svg> +8.2%
+            </div>
+          </div>
+          <div class="kpi-value" data-count="24389">0</div>
+          <div class="kpi-label">Active Users</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-card-top">
+            <div class="kpi-icon green"><svg data-lucide="user-plus"></svg></div>
+            <div class="kpi-badge up">
+              <svg data-lucide="trending-up"></svg> +3.1%
+            </div>
+          </div>
+          <div class="kpi-value" data-count="1847">0</div>
+          <div class="kpi-label">New Sign-ups</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-card-top">
+            <div class="kpi-icon orange"><svg data-lucide="trending-down"></svg></div>
+            <div class="kpi-badge down">
+              <svg data-lucide="trending-down"></svg> -0.8%
+            </div>
+          </div>
+          <div class="kpi-value" data-count="2.4" data-suffix="%" data-float="true">0%</div>
+          <div class="kpi-label">Churn Rate</div>
+        </div>
+      </div>
+
+      <!-- Charts Row 1 -->
+      <div class="section-grid grid-6040" style="margin-bottom:20px">
+        <div class="card animate-fade-in delay-1">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Revenue Overview</div>
+              <div class="card-subtitle">Monthly revenue for 2025</div>
+            </div>
+            <div class="card-actions">
+              <button class="card-menu"><svg data-lucide="more-horizontal"></svg></button>
+            </div>
+          </div>
+          <div class="chart-container" style="height:240px">
+            <canvas id="revenueChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card animate-fade-in delay-2">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Traffic Sources</div>
+              <div class="card-subtitle">Where users come from</div>
+            </div>
+            <button class="card-menu"><svg data-lucide="more-horizontal"></svg></button>
+          </div>
+          <div class="chart-container" style="height:180px">
+            <canvas id="trafficChart"></canvas>
+          </div>
+          <div class="chart-legend" id="traffic-legend"></div>
+        </div>
+      </div>
+
+      <!-- Charts Row 2 -->
+      <div class="section-grid grid-5050">
+        <div class="card animate-fade-in delay-3">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Weekly Sign-ups</div>
+              <div class="card-subtitle">New users this week</div>
+            </div>
+            <button class="card-menu"><svg data-lucide="more-horizontal"></svg></button>
+          </div>
+          <div class="chart-container" style="height:200px">
+            <canvas id="signupsChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card animate-fade-in delay-4">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Recent Activity</div>
+              <div class="card-subtitle">Live event stream</div>
+            </div>
+            <button class="btn btn-secondary btn-sm">View all</button>
+          </div>
+          <div class="activity-list" id="activity-list"></div>
+        </div>
+      </div>
+
+    </div><!-- /page-content -->
+  </div><!-- /main-content -->
+</div><!-- /app-wrapper -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/charts.js"></script>
+</body>
+</html>
